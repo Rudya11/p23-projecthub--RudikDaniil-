@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.projecthub-grader/
+*.local
+.DS_Store
