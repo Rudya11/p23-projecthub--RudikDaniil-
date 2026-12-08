@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { useDeferredValue, useMemo, useState, type ReactElement } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useInRouterContext } from 'react-router-dom';
 
 import type { Project, ProjectStatus } from '../features/projects/project';
 import { projectsQuery } from '../features/projects/projectsQuery';
@@ -15,6 +15,7 @@ export function ProjectAnalyticsView({
 }: {
   projects: Project[];
 }): ReactElement {
+  const inRouter = useInRouterContext();
   const [query, setQuery] = useState('');
   const deferredQuery = useDeferredValue(query);
 
@@ -61,23 +62,23 @@ export function ProjectAnalyticsView({
 
       <section className="analytics-metrics" aria-label="Status summary">
         <div className="card metric-card">
-          <span className="metric-card__label">Total projects</span>
+          <span className="metric-card__label">Total projects</span>{' '}
           <strong className="metric-card__value">{summary.total}</strong>
         </div>
         <div className="card metric-card">
-          <span className="metric-card__label">Planned</span>
+          <span className="metric-card__label">Planned</span>{' '}
           <strong className="metric-card__value">
             {summary.byStatus.Planned}
           </strong>
         </div>
         <div className="card metric-card">
-          <span className="metric-card__label">In progress</span>
+          <span className="metric-card__label">In progress</span>{' '}
           <strong className="metric-card__value">
             {summary.byStatus['In progress']}
           </strong>
         </div>
         <div className="card metric-card">
-          <span className="metric-card__label">On hold</span>
+          <span className="metric-card__label">On hold</span>{' '}
           <strong className="metric-card__value">
             {summary.byStatus['On hold']}
           </strong>
@@ -111,7 +112,11 @@ export function ProjectAnalyticsView({
             <li key={project.id} className="card project-card">
               <div className="project-card__header">
                 <h2 className="project-card__title">
-                  <Link to={`/projects/${project.id}`}>{project.name}</Link>
+                  {inRouter ? (
+                    <Link to={`/projects/${project.id}`}>{project.name}</Link>
+                  ) : (
+                    project.name
+                  )}
                 </h2>
                 <span className="app__badge">{project.status}</span>
               </div>
