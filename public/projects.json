@@ -1,0 +1,42 @@
+[
+  {
+    "id": "onboarding",
+    "name": "Team onboarding",
+    "summary": "A checklist for a new developer.",
+    "description": "Access, a codebase tour, and a first task.",
+    "owner": "Iryna Kovalchuk",
+    "status": "In progress"
+  },
+  {
+    "id": "design-tokens",
+    "name": "Design tokens audit",
+    "summary": "Unify color and spacing tokens across surfaces.",
+    "description": "Review light and dark themes and align CSS custom properties across all views.",
+    "owner": "Taras Shevchenko",
+    "status": "Planned"
+  },
+  {
+    "id": "api-gateway",
+    "name": "API gateway migration",
+    "summary": "Consolidate service endpoints behind a single gateway.",
+    "description": "Move legacy routes to the unified gateway with rate limiting and structured logs.",
+    "owner": "Olena Bondar",
+    "status": "In progress"
+  },
+  {
+    "id": "accessibility-pass",
+    "name": "Accessibility audit",
+    "summary": "Verify keyboard navigation and screen reader landmarks.",
+    "description": "Audit focus management, ARIA labels, and color contrast across dialogs and forms.",
+    "owner": "Maksym Melnyk",
+    "status": "On hold"
+  },
+  {
+    "id": "release-automation",
+    "name": "Release automation",
+    "summary": "Automate changelog generation and build checks.",
+    "description": "Streamline CI checks, bundle size verification, and release notes for each sprint.",
+    "owner": "Iryna Kovalchuk",
+    "status": "Planned"
+  }
+]
